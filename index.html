@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Coaching Setup Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep:    oklch(28% 0.09 155);
+    --green-mid:     oklch(38% 0.11 155);
+    --green-light:   oklch(92% 0.04 155);
+    --amber:         oklch(72% 0.16 72);
+    --amber-dark:    oklch(52% 0.16 72);
+    --cream:         oklch(97% 0.01 80);
+    --ink:           oklch(18% 0.02 155);
+    --ink-soft:      oklch(40% 0.03 155);
+    --border:        oklch(88% 0.03 155);
+    --white:         oklch(99% 0.005 80);
+    --check-green:   oklch(52% 0.14 155);
+    --whatsapp:      oklch(55% 0.18 148);
+    --zoom-blue:     oklch(48% 0.18 255);
+    --money-gold:    oklch(68% 0.17 72);
+    --video-red:     oklch(50% 0.18 25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    background: var(--cream);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    background: var(--green-deep);
+    color: var(--white);
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 5vw, 5rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 40px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-label {
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.75rem;
+  }
+  .header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    max-width: 700px;
+  }
+  .header-subtitle {
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: oklch(85% 0.03 155);
+    max-width: 580px;
+    font-weight: 300;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrapper {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem clamp(1.5rem, 5vw, 5rem);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px oklch(18% 0.02 155 / 0.06);
+  }
+  .progress-inner {
+    max-width: 820px;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .progress-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .progress-bar-track {
+    flex: 1;
+    height: 10px;
+    background: var(--green-light);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--check-green);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0%;
+  }
+  .progress-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--check-green);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .intro-note {
+    background: var(--white);
+    border-left: 4px solid var(--amber);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    border-radius: 0 8px 8px 0;
+  }
+  .intro-note strong { color: var(--ink); font-weight: 600; }
+
+  /* ── SECTIONS ── */
+  .section {
+    margin-bottom: 2.5rem;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow 0.2s;
+  }
+  .section:hover { box-shadow: 0 4px 24px oklch(18% 0.05 155 / 0.07); }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.35rem 1.75rem;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1.5px solid var(--border);
+    background: var(--white);
+    transition: background 0.15s;
+  }
+  .section-header:hover { background: oklch(97% 0.02 155); }
+
+  .section-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .section-title-block { flex: 1; }
+  .section-number {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .section-meta {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+  }
+
+  .section-badge {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 99px;
+    background: var(--green-light);
+    color: var(--green-mid);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .section-badge.complete {
+    background: oklch(90% 0.1 155);
+    color: var(--check-green);
+  }
+
+  .section-chevron {
+    width: 22px;
+    height: 22px;
+    color: var(--ink-soft);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+  .section.open .section-chevron { transform: rotate(180deg); }
+
+  .section-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .section.open .section-body { grid-template-rows: 1fr; }
+  .section-body-inner { overflow: hidden; }
+
+  .section-intro {
+    padding: 1.5rem 1.75rem 0.5rem;
+    font-size: 0.97rem;
+    color: var(--ink-soft);
+    line-height: 1.75;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ── TASKS ── */
+  .task-list { padding: 0.5rem 0 0.75rem; }
+
+  .task {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.75rem;
+    border-bottom: 1px solid oklch(93% 0.02 155);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .task:last-child { border-bottom: none; }
+  .task:hover { background: oklch(97.5% 0.015 155); }
+  .task.done { background: oklch(97% 0.04 155); }
+
+  .task-check {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--white);
+  }
+  .task.done .task-check {
+    background: var(--check-green);
+    border-color: var(--check-green);
+  }
+  .task-check svg {
+    width: 14px; height: 14px;
+    stroke: var(--white);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .task.done .task-check svg { opacity: 1; transform: scale(1); }
+
+  .task-content { flex: 1; }
+  .task-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: color 0.15s;
+  }
+  .task.done .task-title {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    text-decoration-color: oklch(65% 0.08 155);
+  }
+  .task-detail {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-top: 0.3rem;
+    line-height: 1.65;
+  }
+  .task.done .task-detail { color: oklch(60% 0.04 155); }
+
+  .task-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 99px;
+    margin-top: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .tag-free { background: oklch(92% 0.06 148); color: oklch(32% 0.1 148); }
+  .tag-helper { background: oklch(92% 0.06 255); color: oklch(35% 0.12 255); }
+  .tag-coach { background: oklch(94% 0.06 72); color: oklch(38% 0.12 72); }
+  .tag-important { background: oklch(93% 0.08 25); color: oklch(38% 0.14 25); }
+
+  /* ── TIP BOXES ── */
+  .tip-box {
+    margin: 0.75rem 1.75rem 1.25rem;
+    background: oklch(96% 0.04 72);
+    border: 1px solid oklch(88% 0.08 72);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.93rem;
+    line-height: 1.7;
+    color: var(--amber-dark);
+  }
+  .tip-box strong { color: var(--ink); }
+  .tip-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--amber-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  /* ── SCRIPT BOX ── */
+  .script-box {
+    margin: 0.75rem 1.75rem 1.25rem;
+    background: oklch(97% 0.03 155);
+    border: 1.5px dashed var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.35rem;
+  }
+  .script-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 0.5rem;
+  }
+  .script-text {
+    font-size: 0.97rem;
+    line-height: 1.75;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  /* ── PRICING TABLE ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    padding: 1rem 1.75rem 1.5rem;
+  }
+  .price-card {
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    background: var(--cream);
+  }
+  .price-card.featured {
+    border-color: var(--green-mid);
+    background: oklch(96% 0.04 155);
+  }
+  .price-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    margin-bottom: 0.4rem;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .price-period { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.75rem; }
+  .price-desc { font-size: 0.88rem; line-height: 1.6; color: var(--ink-soft); }
+  .price-card.featured .price-name { color: var(--check-green); }
+
+  /* ── COMPLETION BANNER ── */
+  .complete-banner {
+    display: none;
+    margin-top: 3rem;
+    background: var(--green-deep);
+    color: var(--white);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+  }
+  .complete-banner.show { display: block; }
+  .complete-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+  }
+  .complete-banner p { color: oklch(85% 0.03 155); font-size: 1.05rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem 3rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 600px) {
+    .section-header { padding: 1.1rem 1.25rem; }
+    .task { padding: 0.85rem 1.25rem; }
+    .section-intro, .tip-box, .script-box, .pricing-grid { margin-inline: 1.25rem; }
+    .pricing-grid { padding-inline: 1.25rem; }
+    .section-badge { display: none; }
+  }
+
+  @media print {
+    .progress-wrapper { display: none; }
+    .section-body { display: block; grid-template-rows: unset; }
+    .section-body-inner { overflow: visible; }
+    body { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-label">Your Personal Roadmap</div>
+  <h1 class="header-title">Getting Your Coaching Business Ready</h1>
+  <p class="header-subtitle">A simple, step-by-step guide to set everything up — tick each box as you go, and you'll be ready to take your first client.</p>
+</header>
+
+<div class="progress-wrapper">
+  <div class="progress-inner">
+    <span class="progress-label">Your progress</span>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-count" id="progressCount">0 / 0</span>
+  </div>
+</div>
+
+<main>
+  <div class="intro-note">
+    <strong>Welcome, Grandmaster.</strong> This guide covers everything you need to do before your very first coaching session. Each task has a simple explanation. Tasks marked <em>"Coach does this"</em> are for you personally. Tasks marked <em>"Helper does this"</em> can be done by a family member or someone you trust. Work through each section at your own pace.
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 1: PHONE & APPS
+  ────────────────────────────────────────── -->
+  <div class="section open" data-section="1">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(92% 0.08 148);">📱</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--whatsapp);">Section 1</div>
+        <div class="section-title">Phone & Apps Setup</div>
+        <div class="section-meta">Get the tools that let you coach online</div>
+      </div>
+      <span class="section-badge" id="badge-1">0 of 5 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">These are free apps that you will use every day to communicate with clients and run your sessions. Most are either already on your phone or take a few minutes to install.</p>
+        <div class="task-list">
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Download "WhatsApp Business" on your phone</div>
+              <div class="task-detail">This is a special version of WhatsApp designed for people who run businesses. It looks almost the same as regular WhatsApp but lets you send automatic replies, show your business hours, and look more professional. Go to your App Store or Google Play Store and search: <strong>"WhatsApp Business"</strong>. It is free.</div>
+              <span class="task-tag tag-helper">Helper can do this</span>
+              <span class="task-tag tag-free">Free</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Set up your WhatsApp Business profile</div>
+              <div class="task-detail">Add your name, a clear photo of yourself, a one-sentence description (e.g. <em>"Nigerian Karate Grandmaster — Online Fitness & Wellness Coaching"</em>), and your contact number. Your helper can type the words while you approve them.</div>
+              <span class="task-tag tag-helper">Helper can do this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Download "Zoom" and create a free account</div>
+              <div class="task-detail">Zoom is the video call app used for coaching sessions. Go to <strong>zoom.us</strong> (on a computer) or the App Store (on your phone) and download it. The free version allows calls up to 40 minutes, which is enough to start. For longer sessions, your helper can upgrade for about £14/month later.</div>
+              <span class="task-tag tag-helper">Helper can do this</span>
+              <span class="task-tag tag-free">Free to start</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Do one practice Zoom call with a family member</div>
+              <div class="task-detail">Before your first client call, do a test run with someone at home or a family member abroad. Practice: starting a call, turning on/off your microphone, showing your whole body (for movement demonstrations), and ending the call. This removes any nervousness on the day.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Set up a simple booking link (Calendly)</div>
+              <div class="task-detail">Calendly is a free tool that lets clients book a time with you without the back-and-forth of "when are you free?" Your helper goes to <strong>calendly.com</strong>, creates a free account in your name, and sets up a "Free 20-Minute Consultation" slot. You will share this link whenever someone says they are interested.</div>
+              <span class="task-tag tag-helper">Helper does this</span>
+              <span class="task-tag tag-free">Free</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 Practical Tip</div>
+          If a client is not comfortable with Zoom, offer a WhatsApp Video Call instead. Most Nigerians in the diaspora already use WhatsApp video daily — it removes the technology barrier completely.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 2: PAYMENTS
+  ────────────────────────────────────────── -->
+  <div class="section" data-section="2">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(94% 0.08 72);">💳</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--amber-dark);">Section 2</div>
+        <div class="section-title">Getting Paid</div>
+        <div class="section-meta">How clients will send you money</div>
+      </div>
+      <span class="section-badge" id="badge-2">0 of 3 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">There are three easy ways to receive money from clients. You do not need to set up all three — start with one and add others as you grow.</p>
+        <div class="task-list">
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Confirm your UK bank account details for transfers</div>
+              <div class="task-detail">UK clients can pay you by bank transfer directly into your UK bank account. Just write down your: <strong>Account Name, Sort Code, and Account Number</strong>. Your helper will include this in the payment instructions you send to clients. This costs nothing and most UK banks offer it for free.</div>
+              <span class="task-tag tag-free">Free</span>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Create a Wise account (for US/Canada clients)</div>
+              <div class="task-detail">Wise (wise.com) is a money transfer service that lets clients in the US, Canada, or anywhere in the world send you money easily. It converts currencies automatically and charges very small fees. Your helper creates a free account at <strong>wise.com</strong> using your name and email. This is especially useful when you start coaching clients outside the UK.</div>
+              <span class="task-tag tag-helper">Helper can do this</span>
+              <span class="task-tag tag-free">Free to set up</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Write out a simple payment instruction message</div>
+              <div class="task-detail">Your helper prepares a short, clear message you can copy and paste when a client is ready to pay. Example: <em>"To confirm your spot, please send £50 to [bank name, sort code, account number] and put your name as the reference. Once I see it, I will confirm your session time."</em></div>
+              <span class="task-tag tag-helper">Helper does this</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 About Pricing</div>
+          <strong>Always ask for payment before a session.</strong> This is standard practice everywhere. A friendly message like "please confirm with payment and we'll be all set" is normal and expected — clients will not be offended.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 3: THE INTRODUCTION VIDEO
+  ────────────────────────────────────────── -->
+  <div class="section" data-section="3">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(94% 0.07 25);">🎥</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--video-red);">Section 3</div>
+        <div class="section-title">Your Introduction Video</div>
+        <div class="section-meta">This is the most important thing you will record</div>
+      </div>
+      <span class="section-badge" id="badge-3">0 of 4 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">This 3–5 minute video is your most powerful tool. When people see you — your energy, your fitness, your voice — they will believe in you immediately. No fancy camera or studio is needed. A smartphone in good light is perfect.</p>
+        <div class="task-list">
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Choose where to film (location)</div>
+              <div class="task-detail">Stand in a room with good natural light — face a window if possible. The background should be clean and simple: a plain wall, or your training space. Wear clothing you would train in. Stand tall. Your presence will do all the talking.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Practise what you will say (no need to memorise — speak naturally)</div>
+              <div class="task-detail">You do not need to read from a script. Speak as you would speak to a friend. The key points to cover are listed in the script guide below.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="script-box">
+          <div class="script-label">📝 What to Say in Your Video — Suggested Flow</div>
+          <div class="script-text">
+            "Good day. My name is [Your Name]. I am a Karate Grandmaster, and I am 70 years old.<br><br>
+            I founded the Karate division of the Nigeria Institute of Sport. I have been training my whole life, and I am still training today — because I believe that when you take care of your body, your body takes care of you.<br><br>
+            I am now offering one-on-one coaching online — through Zoom or WhatsApp — for our people in the diaspora. Fitness, mobility, strength training, and karate fundamentals.<br><br>
+            If you are over 40, if your doctor has spoken to you about blood pressure or weight, if you feel that your body is no longer what it used to be — I want to help you. I understand your life. I understand where you came from.<br><br>
+            Send me a message on WhatsApp and let us talk. God bless you."
+          </div>
+        </div>
+
+        <div class="task-list" style="padding-top:0;">
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Film the video on a smartphone (one take is fine)</div>
+              <div class="task-detail">Have your helper hold the phone so the frame shows you from the waist up. Film it once. If you stumble on a word, continue speaking — do not stop. Natural speech is more convincing than a perfect performance. Film it in your language of comfort: English, Yoruba, Igbo, or Hausa — or mix them.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+              <span class="task-tag tag-important">Most important task</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Send the video to your helper and share it in one WhatsApp group</div>
+              <div class="task-detail">Once filmed, your helper shares it first in a small family or close friends group to get feedback. Then, when you are happy with it, it goes into Nigerian community groups. A single video shared in 10 WhatsApp groups is more powerful than a full advertising campaign.</div>
+              <span class="task-tag tag-helper">Helper does this</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <div class="tip-label">💡 Remember</div>
+          <strong>You do not need to look perfect.</strong> The fact that you are 70 years old, healthy, energetic, and still moving freely IS your proof. That is the message. People will be inspired just seeing you.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 4: YOUR PACKAGES & PRICES
+  ────────────────────────────────────────── -->
+  <div class="section" data-section="4">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(93% 0.07 155);">📋</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--green-mid);">Section 4</div>
+        <div class="section-title">Your Packages & Prices</div>
+        <div class="section-meta">Know these by heart — this is what you offer</div>
+      </div>
+      <span class="section-badge" id="badge-4">0 of 2 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">You offer three options. The cheapest one (the Discovery Session) is the door — once someone walks through it, most will stay. You do not need to memorise the details; just know the three tiers and their prices.</p>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-name">First Step</div>
+            <div class="price-amount">£50</div>
+            <div class="price-period">one-off session</div>
+            <div class="price-desc">A 45-minute call to meet, assess, and give them your first recommendations. No commitment needed. This is the easiest yes a client will ever say.</div>
+          </div>
+          <div class="price-card featured">
+            <div class="price-name">Monthly Programme ★ Best</div>
+            <div class="price-amount">£300</div>
+            <div class="price-period">per month</div>
+            <div class="price-desc">2 sessions per week (8 total), WhatsApp check-ins, personalised plan. This is your main product. 10 clients = £3,000/month.</div>
+          </div>
+          <div class="price-card">
+            <div class="price-name">Premium</div>
+            <div class="price-amount">£500</div>
+            <div class="price-period">per month</div>
+            <div class="price-desc">3 sessions per week, full programme, nutrition guidance for Nigerian diet, priority WhatsApp access, monthly written report for their GP.</div>
+          </div>
+        </div>
+        <div class="task-list" style="padding-top:0;">
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Read and understand the three packages above</div>
+              <div class="task-detail">When someone asks "how does it work?" you should be able to explain the three options clearly in 30 seconds. Practise saying it out loud to a family member until it feels comfortable.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Ask helper to create a simple PDF "menu" of your packages</div>
+              <div class="task-detail">A single-page document with your photo, your name and credential, the three packages and prices, and your WhatsApp number. This is shared in WhatsApp when people ask for more information. It does not need to be fancy — just clear and readable.</div>
+              <span class="task-tag tag-helper">Helper does this</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 5: YOUR FIRST OUTREACH MESSAGE
+  ────────────────────────────────────────── -->
+  <div class="section" data-section="5">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(92% 0.08 148);">💬</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--whatsapp);">Section 5</div>
+        <div class="section-title">Your First Outreach Message</div>
+        <div class="section-meta">What to say when you reach out to your network</div>
+      </div>
+      <span class="section-badge" id="badge-5">0 of 3 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">The first people you contact are people who already know and respect you. You are not selling to strangers — you are informing your community that you have something to offer them.</p>
+        <div class="task-list">
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Write a list of 10 people in your community who might benefit (or know someone who will)</div>
+              <div class="task-detail">Think: old friends from Nigeria now in the UK, church members, professional acquaintances, neighbours, or family members' friends. These are your first 10 personal messages — not group broadcasts. Personal messages always work better than group announcements.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Record a personal WhatsApp voice note to each person on your list</div>
+              <div class="task-detail">A voice note feels more personal and warm than a text message. Speak naturally — you are telling a friend something new that you are doing. The script below is a guide, not a script to read word-for-word.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="script-box">
+          <div class="script-label">🎤 Example Personal Voice Note (60–90 seconds)</div>
+          <div class="script-text">
+            "Good morning [Name], I hope you are well. I just wanted to let you know personally that I have started offering online coaching — for fitness, mobility, and karate training — especially for our people here in the diaspora who are over 40 and want to take better care of their health.<br><br>
+            You know I have been doing this my whole life, and I thought — why not use it to help our community? Sessions are done on WhatsApp or Zoom, so there is no need to travel.<br><br>
+            If you know anyone who might benefit, please send them to me. Or if you yourself are curious, I would love to talk. God bless you."
+          </div>
+        </div>
+
+        <div class="task-list" style="padding-top:0;">
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Post your introduction video in 3 Nigerian community WhatsApp groups</div>
+              <div class="task-detail">These could be: a Nigerian church group, a general "Nigerians in [city]" group, a professional or old-school alumni group. Your helper can help you identify which groups are most active and appropriate. Post the video directly — do not just write a message. Video is far more powerful.</div>
+              <span class="task-tag tag-helper">Helper can assist</span>
+              <span class="task-tag tag-important">High priority</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <div class="tip-label">💡 Golden Rule</div>
+          <strong>Never feel like you are bothering people.</strong> You are offering them something valuable — their health back. If even one person in ten says yes, you have a client. If they refer one person, you have two. This is how it starts.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────────────────
+       SECTION 6: PREPARING FOR YOUR FIRST SESSION
+  ────────────────────────────────────────── -->
+  <div class="section" data-section="6">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-icon" style="background: oklch(94% 0.06 255);">🥋</div>
+      <div class="section-title-block">
+        <div class="section-number" style="color: var(--zoom-blue);">Section 6</div>
+        <div class="section-title">Preparing for Your First Session</div>
+        <div class="section-meta">What a coaching session looks like in practice</div>
+      </div>
+      <span class="section-badge" id="badge-6">0 of 4 done</span>
+      <svg class="section-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p class="section-intro">Your first session with a new client is a "Discovery Session" — you learn about them, they experience your coaching for the first time. There is no pressure to have a perfect programme ready. Your knowledge and presence are what they are paying for.</p>
+        <div class="task-list">
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Know your 5 intake questions for new clients</div>
+              <div class="task-detail">At the start of every new client relationship, you need to know: (1) What is your current health condition — any doctor warnings? (2) When did you last exercise regularly? (3) What is your main goal — lose weight, manage blood pressure, move better, or learn karate? (4) How many days per week can you commit? (5) Any injuries I should know about? These 5 questions give you everything you need to design their programme.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Prepare your coaching space at home</div>
+              <div class="task-detail">You need enough room to demonstrate movements (stretches, squats, karate stances). Good lighting (face a window or lamp). Phone or tablet propped up or held by someone so the client can see you clearly from head to toe. Keep water nearby.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Write a simple client record for each person</div>
+              <div class="task-detail">For every client, keep a basic written note (a notebook or a phone note is fine): Name, age, health conditions, goals, and what you did in each session. This helps you track their progress and shows professionalism. Clients feel valued when you remember details from previous sessions.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+            </div>
+          </div>
+
+          <div class="task" onclick="toggleTask(this)">
+            <div class="task-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4.5,9 11,1"/></svg></div>
+            <div class="task-content">
+              <div class="task-title">Ask your first client for a testimonial after their 4th session</div>
+              <div class="task-detail">After a client has been with you for about 4 sessions, ask them: <em>"Would you be willing to record a short 30-second voice note or video saying what has changed for you? I want to share it with others who might benefit."</em> Most clients are happy to do this — and these testimonials are more powerful than any advertisement you could pay for.</div>
+              <span class="task-tag tag-coach">Coach does this</span>
+              <span class="task-tag tag-important">High impact</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="tip-box">
+          <div class="tip-label">💡 The Secret to Client Retention</div>
+          Clients stay when they feel <strong>seen and remembered.</strong> Starting a session with "How was your week? Did you do the exercises I sent?" costs nothing and keeps clients for months and years.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETION BANNER -->
+  <div class="complete-banner" id="completeBanner">
+    <div style="font-size:3rem; margin-bottom:1rem;">🥋</div>
+    <h2>You are ready, Grandmaster.</h2>
+    <p style="margin-top:0.75rem;">Every item is complete. You have everything in place to welcome your first client.<br>The next step: share your video today.</p>
+  </div>
+
+</main>
+
+<footer>
+  Prepared for the Nigerian Karate Grandmaster · Founding Figure, Nigeria Institute of Sport · March 2026
+</footer>
+
+<script>
+  // ── State ──────────────────────────────────────────────
+  const TASKS_PER_SECTION = { 1: 5, 2: 3, 3: 4, 4: 2, 5: 3, 6: 4 };
+  const state = JSON.parse(localStorage.getItem('grandmaster_setup') || '{}');
+
+  // ── Init ───────────────────────────────────────────────
+  document.querySelectorAll('.task').forEach((el, i) => {
+    const key = taskKey(el);
+    if (state[key]) el.classList.add('done');
+  });
+  updateProgress();
+
+  // ── Toggle Task ────────────────────────────────────────
+  function toggleTask(el) {
+    const key = taskKey(el);
+    el.classList.toggle('done');
+    state[key] = el.classList.contains('done');
+    try { localStorage.setItem('grandmaster_setup', JSON.stringify(state)); } catch(e) {}
+    updateProgress();
+  }
+
+  function taskKey(el) {
+    const section = el.closest('.section').dataset.section;
+    const tasks = Array.from(el.closest('.task-list').querySelectorAll('.task'));
+    return `s${section}_t${tasks.indexOf(el)}`;
+  }
+
+  // ── Toggle Section ────────────────────────────────────
+  function toggleSection(headerEl) {
+    headerEl.closest('.section').classList.toggle('open');
+  }
+
+  // ── Progress ───────────────────────────────────────────
+  function updateProgress() {
+    const allTasks = document.querySelectorAll('.task');
+    const doneTasks = document.querySelectorAll('.task.done');
+    const total = allTasks.length;
+    const done = doneTasks.length;
+    const pct = total ? Math.round(done / total * 100) : 0;
+
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressCount').textContent = done + ' / ' + total;
+
+    // Per-section badges
+    document.querySelectorAll('.section').forEach(sec => {
+      const id = sec.dataset.section;
+      const secTasks = sec.querySelectorAll('.task');
+      const secDone  = sec.querySelectorAll('.task.done');
+      const badge = document.getElementById('badge-' + id);
+      if (!badge) return;
+      badge.textContent = secDone.length + ' of ' + secTasks.length + ' done';
+      badge.classList.toggle('complete', secDone.length === secTasks.length && secTasks.length > 0);
+    });
+
+    // Completion banner
+    document.getElementById('completeBanner').classList.toggle('show', done === total && total > 0);
+  }
+</script>
+</body>
+</html>
